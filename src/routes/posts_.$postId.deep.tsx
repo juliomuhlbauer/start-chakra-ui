@@ -1,29 +1,39 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
-import { fetchPost } from '../utils/posts'
-import { PostErrorComponent } from '~/components/PostError'
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { fetchPost } from "../utils/posts";
+import { PostErrorComponent } from "~/components/PostError";
+import { Box, Stack, Heading, Text } from "@chakra-ui/react";
 
-export const Route = createFileRoute('/posts_/$postId/deep')({
+export const Route = createFileRoute("/posts_/$postId/deep")({
   loader: async ({ params: { postId } }) =>
     fetchPost({
       data: postId,
     }),
   errorComponent: PostErrorComponent,
   component: PostDeepComponent,
-})
+});
 
 function PostDeepComponent() {
-  const post = Route.useLoaderData()
+  const post = Route.useLoaderData();
 
   return (
-    <div className="p-2 space-y-2">
-      <Link
-        to="/posts"
-        className="block py-1 text-blue-800 hover:text-blue-600"
-      >
-        ← All Posts
-      </Link>
-      <h4 className="text-xl font-bold underline">{post.title}</h4>
-      <div className="text-sm">{post.body}</div>
-    </div>
-  )
+    <Box p="2">
+      <Stack gap="2">
+        <Link
+          to="/posts"
+          // display="block"
+          // py="1"
+          // color="blue.800"
+          // _hover={{ color: "blue.600" }}
+        >
+          ← All Posts
+        </Link>
+
+        <Heading as="h4" size="lg" fontWeight="bold" textDecoration="underline">
+          {post.title}
+        </Heading>
+
+        <Text fontSize="sm">{post.body}</Text>
+      </Stack>
+    </Box>
+  );
 }

@@ -12,6 +12,7 @@ import { NotFound } from "~/components/NotFound";
 import appCss from "~/styles/app.css?url";
 import { seo } from "~/utils/seo";
 import { Provider } from "~/components/ui/provider";
+import { HStack } from "@chakra-ui/react";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -71,7 +72,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         <Provider>
-          <div className="p-2 flex gap-2 text-lg">
+          <HStack p={2} gap={2} textStyle="lg">
             <Link
               to="/"
               activeProps={{
@@ -122,7 +123,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             >
               This Route Does Not Exist
             </Link>
-          </div>
+          </HStack>
           <hr />
           {children}
         </Provider>

@@ -4,50 +4,68 @@ import {
   rootRouteId,
   useMatch,
   useRouter,
-} from '@tanstack/react-router'
-import type { ErrorComponentProps } from '@tanstack/react-router'
+} from "@tanstack/react-router";
+import type { ErrorComponentProps } from "@tanstack/react-router";
+import { Flex, Box, Button } from "@chakra-ui/react";
 
 export function DefaultCatchBoundary({ error }: ErrorComponentProps) {
-  const router = useRouter()
+  const router = useRouter();
   const isRoot = useMatch({
     strict: false,
     select: (state) => state.id === rootRouteId,
-  })
+  });
 
-  console.error('DefaultCatchBoundary Error:', error)
+  console.error("DefaultCatchBoundary Error:", error);
 
   return (
-    <div className="min-w-0 flex-1 p-4 flex flex-col items-center justify-center gap-6">
+    <Flex
+      minW="0"
+      flex="1"
+      p="4"
+      direction="column"
+      align="center"
+      justify="center"
+      gap="6"
+    >
       <ErrorComponent error={error} />
-      <div className="flex gap-2 items-center flex-wrap">
-        <button
-          onClick={() => {
-            router.invalidate()
-          }}
-          className={`px-2 py-1 bg-gray-600 dark:bg-gray-700 rounded-sm text-white uppercase font-extrabold`}
+
+      <Flex gap="2" align="center" wrap="wrap">
+        <Button
+          onClick={() => router.invalidate()}
+          px="2"
+          py="1"
+          bg="gray.600"
+          _dark={{ bg: "gray.700" }}
+          borderRadius="sm"
+          color="white"
+          textTransform="uppercase"
+          fontWeight="extrabold"
+          height="auto"
+          minH="unset"
         >
           Try Again
-        </button>
+        </Button>
+
         {isRoot ? (
           <Link
             to="/"
-            className={`px-2 py-1 bg-gray-600 dark:bg-gray-700 rounded-sm text-white uppercase font-extrabold`}
+            // className="px-2 py-1 bg-gray-600 dark:bg-gray-700 rounded-sm text-white uppercase font-extrabold"
           >
             Home
           </Link>
         ) : (
           <Link
             to="/"
-            className={`px-2 py-1 bg-gray-600 dark:bg-gray-700 rounded-sm text-white uppercase font-extrabold`}
+            // className="px-2 py-1 bg-gray-600 dark:bg-gray-700 rounded-sm text-white uppercase font-extrabold"
             onClick={(e) => {
-              e.preventDefault()
-              window.history.back()
+              e.preventDefault();
+              window.history.back();
             }}
           >
             Go Back
           </Link>
         )}
-      </div>
-    </div>
-  )
+      </Flex>
+    </Flex>
+  );
 }

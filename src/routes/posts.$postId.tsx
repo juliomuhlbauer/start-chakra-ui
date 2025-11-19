@@ -1,34 +1,40 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
-import { fetchPost } from '../utils/posts'
-import { NotFound } from '~/components/NotFound'
-import { PostErrorComponent } from '~/components/PostError'
+import { Link, createFileRoute } from "@tanstack/react-router";
+import { fetchPost } from "../utils/posts";
+import { NotFound } from "~/components/NotFound";
+import { PostErrorComponent } from "~/components/PostError";
+import { Box, Stack, Heading, Text } from "@chakra-ui/react";
 
-export const Route = createFileRoute('/posts/$postId')({
+export const Route = createFileRoute("/posts/$postId")({
   loader: ({ params: { postId } }) => fetchPost({ data: postId }),
   errorComponent: PostErrorComponent,
   component: PostComponent,
-  notFoundComponent: () => {
-    return <NotFound>Post not found</NotFound>
-  },
-})
+  notFoundComponent: () => <NotFound>Post not found</NotFound>,
+});
 
 function PostComponent() {
-  const post = Route.useLoaderData()
+  const post = Route.useLoaderData();
 
   return (
-    <div className="space-y-2">
-      <h4 className="text-xl font-bold underline">{post.title}</h4>
-      <div className="text-sm">{post.body}</div>
+    <Stack gap="2">
+      <Heading as="h4" size="lg" fontWeight="bold" textDecoration="underline">
+        {post.title}
+      </Heading>
+
+      <Text fontSize="sm">{post.body}</Text>
+
       <Link
         to="/posts/$postId/deep"
-        params={{
-          postId: String(post.id),
-        }}
-        activeProps={{ className: 'text-black font-bold' }}
-        className="inline-block py-1 text-blue-800 hover:text-blue-600"
+        params={{ postId: String(post.id) }}
+        // activeProps={{
+        //   style: { color: 'black', fontWeight: 'bold' },
+        // }}
+        // display="inline-block"
+        // py="1"
+        // color="blue.800"
+        // _hover={{ color: 'blue.600' }}
       >
         Deep View
       </Link>
-    </div>
-  )
+    </Stack>
+  );
 }
